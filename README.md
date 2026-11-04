@@ -1,5 +1,20 @@
 # A54 A-block wrapper
 
+## January tapeout documentation
+
+- [Export control form](documents/Export_Control_GF_Rev8.2.docx), referenced by
+  `project.export_control` in [info.yaml](info.yaml).
+- [Post-silicon test plan](docs/test_plan.md), including equipment, FPGA
+  interface, test sequences, acceptance criteria, and reproducible RTL checks.
+- Test owner: **Xuhe Qian**. The team has confirmed access to an FPGA, voltage
+  translation, and test instruments for chip testing.
+
+The export control form is the team-provided original, including its existing
+signature image. Questions 10, 12, and 16 are retained as supplied, per the
+team's instruction that no further entries are needed for this submission.
+
+## Design
+
 This directory contains a separate physical-design wrapper for the existing
 `lstm16x_top` RTL.  The LSTM implementation is unchanged.  The new top-level
 module, `A54_A`, exposes exactly the internal pad-cell terminals specified by
@@ -32,11 +47,13 @@ terminals.
 Run the wrapper RTL test from this directory:
 
 ```sh
-iverilog -g2012 -o tb_A54_A.vvp tb/tb_A54_A.sv rtl/A54_A.v rtl/core/*.v
+iverilog -g2012 -s tb_A54_A -o tb_A54_A.vvp tb/tb_A54_A.sv rtl/A54_A.v rtl/core/*.v
 vvp tb_A54_A.vvp
 ```
 
 The expected final line is `WRAPPER PASS: signature=a8`.
+The [test plan](docs/test_plan.md#reproduce-the-rtl-checks) also provides
+commands for the full 16-lane arithmetic regression and FPGA tester simulation.
 
 ## Final signoff results
 
