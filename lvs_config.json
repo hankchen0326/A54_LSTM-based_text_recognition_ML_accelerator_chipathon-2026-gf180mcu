@@ -12,7 +12,7 @@
   "LVS_IGNORE": [],
   "LVS_SPICE_FILES": [],
   "LVS_VERILOG_FILES": [
-    "$UPRJ_ROOT/verilog/A54_A.nl.v"
+    "$UPRJ_ROOT/verilog/A54_A.pnl.v"
   ],
   "LAYOUT_FILE": "$UPRJ_ROOT/gds/$TOP_LAYOUT.gds"
 }
